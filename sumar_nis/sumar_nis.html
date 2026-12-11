@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suma de NIS | AcousticLab</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="sumar_nis.css">
+</head>
+<body>
+  <!-- Pantalla de Carga Onda Sonora -->
+  <div id="loader-overlay" class="loader-overlay hidden">
+    <div class="sound-wave">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p>Sumando energías acústicas...</p>
+  </div>
+
+  <nav class="navbar">
+    <div class="logo">〰️ AcousticLab</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">1. Intensidad → NIS</a></li>
+      <li><a href="sumar_nis.html" class="active">2. Suma de NIS</a></li>
+      <li><a href="../d1-d2/d1-d2.html">3. Variación de Distancia</a></li>
+      <li><a href="../NIS/nis.html">Guía NIS</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Suma de Niveles de Intensidad Sonora</h1>
+      <p>Los decibelios no se suman aritméticamente; aquí sumamos sus intensidades energéticas.</p>
+    </header>
+
+    <section class="card">
+      <div class="input-group">
+        <label for="cantidad-nis">¿Cuántos niveles (NIS) deseas sumar? (Máx. 20):</label>
+        <div class="input-with-btn">
+          <input type="number" id="cantidad-nis" min="2" max="20" placeholder="Ej: 3">
+          <button type="button" id="btn-generar-cajas" class="btn-secondary">Generar Cajas</button>
+        </div>
+      </div>
+
+      <p id="error-suma" class="error-msg"></p>
+
+      <!-- Aquí se generan NIS1, NIS2, NIS3... -->
+      <div id="contenedor-inputs-nis" class="nis-grid"></div>
+
+      <button type="button" id="btn-calcular-suma" class="btn-primary hidden">Calcular NIS Total</button>
+
+      <div id="resultado-suma-box" class="result-box hidden">
+        <h2>NIS Total Combinado: <span id="valor-suma-nis">0</span> dB</h2>
+        <div id="explicacion-suma" class="explanation"></div>
+      </div>
+    </section>
+
+    <aside class="curiosity-note">
+      <span class="badge">🎶 Dato Curioso</span>
+      <p>Si tienes dos violines tocando exactamente a 60 dB cada uno, el sonido combinado no es de 120 dB (que sería tan fuerte como un trueno), sino de apenas <strong>63.01 dB</strong>. Duplicar la energía sonora siempre añade exactamente +3.01 dB.</p>
+    </aside>
+  </main>
+
+  <script src="sumar_nis.js"></script>
+</body>
+</html>

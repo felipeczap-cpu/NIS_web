@@ -1,0 +1,27 @@
+.nis-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 1.5rem 0;
+}
+
+.nis-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--bg-main);
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--pastel-lavender);
+  animation: fadeIn 0.3s ease;
+}
+
+.nis-item label {
+  min-width: 70px;
+  font-weight: 700;
+  color: #5b4d7a;
+}
+
+.nis-item input {
+  flex: 1;
+}

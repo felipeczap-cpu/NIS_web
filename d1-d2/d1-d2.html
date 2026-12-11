@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variación de Distancia | AcousticLab</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="d1-d2.css">
+</head>
+<body>
+  <!-- Pantalla de Carga Onda Sonora -->
+  <div id="loader-overlay" class="loader-overlay hidden">
+    <div class="sound-wave">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p>Calculando propagación espacial...</p>
+  </div>
+
+  <nav class="navbar">
+    <div class="logo">〰️ AcousticLab</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">1. Intensidad → NIS</a></li>
+      <li><a href="../sumar_nis/sumar_nis.html">2. Suma de NIS</a></li>
+      <li><a href="d1-d2.html" class="active">3. Variación de Distancia</a></li>
+      <li><a href="../NIS/nis.html">Guía NIS</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Variación de Distancia de la Fuente Sonora</h1>
+      <p>Calcula la distancia final ($d_2$) y el desplazamiento ($\Delta d$) a partir del cambio en el nivel sonoro.</p>
+    </header>
+
+    <section class="card">
+      <div class="grid-form">
+        <div class="input-group">
+          <label for="nis-inicial">NIS Inicial ($\beta_1$ en dB):</label>
+          <input type="number" step="any" id="nis-inicial" placeholder="Ej: 85">
+        </div>
+
+        <div class="input-group">
+          <label for="nis-final">NIS Final ($\beta_2$ en dB):</label>
+          <input type="number" step="any" id="nis-final" placeholder="Ej: 73">
+        </div>
+
+        <div class="input-group full-width">
+          <label for="dist-inicial">Distancia Inicial ($d_1$ en metros):</label>
+          <input type="number" step="any" id="dist-inicial" placeholder="Ej: 5">
+        </div>
+      </div>
+
+      <p id="error-dist" class="error-msg"></p>
+
+      <button type="button" id="btn-calcular-dist" class="btn-primary">Calcular Distancia Final y Variación</button>
+
+      <div id="resultado-dist-box" class="result-box hidden">
+        <h2>Distancia Final ($d_2$): <span id="valor-d2">0</span> m</h2>
+        <h3 class="variacion-titulo">Variación de Distancia ($\Delta d = d_2 - d_1$): <span id="valor-delta-d">0</span> m</h3>
+        <div id="explicacion-dist" class="explanation"></div>
+      </div>
+    </section>
+
+    <aside class="curiosity-note">
+      <span class="badge">📡 Ley del Inverso del Cuadrado</span>
+      <p>En campo libre, cada vez que duplicas tu distancia respecto a un altavoz o fuente puntual, el nivel de intensidad sonora cae exactamente <strong>6 dB</strong>. Por eso en conciertos al aire libre se colocan torres de refuerzo (delay towers) cada cierta distancia.</p>
+    </aside>
+  </main>
+
+  <script src="d1-d2.js"></script>
+</body>
+</html>

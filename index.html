@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acústica Chill | Nivel de Intensidad Sonora</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Pantalla de Carga Onda Sonora -->
+  <div id="loader-overlay" class="loader-overlay hidden">
+    <div class="sound-wave">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p>Procesando onda acústica...</p>
+  </div>
+
+  <!-- Barra de Navegación -->
+  <nav class="navbar">
+    <div class="logo">〰️ AcousticLab</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">1. Intensidad → NIS</a></li>
+      <li><a href="sumar_nis/sumar_nis.html">2. Suma de NIS</a></li>
+      <li><a href="d1-d2/d1-d2.html">3. Variación de Distancia</a></li>
+      <li><a href="NIS/nis.html">Guía NIS</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Conversor de Intensidad Sonora a NIS</h1>
+      <p>Transforma la intensidad acústica ($W/m^2$) a decibelios ($dB$) dentro del umbral de audición humana.</p>
+    </header>
+
+    <section class="card calculator-card">
+      <div class="input-group">
+        <label for="intensidad-input">Intensidad Sonora $I$ ($W/m^2$):</label>
+        <p class="hint">Rango audible permitido: $10^{-12} \text{ W/m}^2$ hasta $1 \text{ W/m}^2$</p>
+        
+        <div class="input-with-btn">
+          <input type="text" id="intensidad-input" placeholder="Ej: 1x10^-5 o 0.0001" autocomplete="off">
+          <button type="button" id="btn-potencia" class="btn-secondary" title="Insertar notación científica">
+            ×10^()
+          </button>
+        </div>
+      </div>
+
+      <p id="error-msg" class="error-msg"></p>
+
+      <button type="button" id="btn-calcular-nis" class="btn-primary">Calcular Nivel (dB)</button>
+
+      <!-- Contenedor de Resultado -->
+      <div id="resultado-box" class="result-box hidden">
+        <h2>Resultado: <span id="valor-nis">0</span> dB</h2>
+        <div id="explicacion-nis" class="explanation"></div>
+      </div>
+    </section>
+
+    <!-- Nota de Curiosidad -->
+    <aside class="curiosity-note">
+      <span class="badge">🎧 Dato Curioso</span>
+      <p>El umbral de audición humana ($10^{-12}\text{ W/m}^2 = 0\text{ dB}$) es tan sensible que si nuestros oídos fueran apenas un poco más agudos, escucharíamos el choque constante de las moléculas de aire contra nuestros tímpanos.</p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

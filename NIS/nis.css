@@ -1,0 +1,28 @@
+.examples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.example-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background-color: var(--bg-main);
+  border-left: 6px solid var(--pastel-lavender);
+  transition: transform 0.2s;
+}
+
+.example-row:hover {
+  transform: translateX(5px);
+}
+
+.example-db {
+  font-weight: 700;
+  background: var(--pastel-mint);
+  color: #2c5e50;
+  padding: 0.35rem 0.8rem;
+  border-radius: 12px;
+}
