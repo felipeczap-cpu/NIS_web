@@ -75,5 +75,18 @@ btnCalcular.addEventListener('click', () => {
       <p>• <strong>Cálculo:</strong> $10 \\cdot \\log_{10}(${(intensidad / I0).toExponential(2)}) = \\mathbf{${nis.toFixed(2)}\\text{ dB}}$</p>
     `;
     resultadoBox.classList.remove('hidden');
+    renderizarMathJax(resultadoBox);
+
+    function renderizarMathJax(contenedor, intentos = 0) {
+  if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+    window.MathJax.typesetClear([contenedor]);
+    window.MathJax.typesetPromise([contenedor]).catch((err) => {
+      console.error('Error en MathJax:', err);
+    });
+  } else if (intentos < 20) {
+    // Reintenta cada 100 ms hasta 2 segundos si aún está cargando el script
+    setTimeout(() => renderizarMathJax(contenedor, intentos + 1), 100);
+  }
+}
   });
 });

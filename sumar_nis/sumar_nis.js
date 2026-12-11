@@ -73,5 +73,19 @@ btnCalcularSuma.addEventListener('click', () => {
       <p>• <strong>Resultado final:</strong> $10 \\cdot \\log_{10}(${sumaPotencias.toExponential(3)}) = \\mathbf{${nisTotal.toFixed(2)}\\text{ dB}}$</p>
     `;
     resultadoBox.classList.remove('hidden');
+    renderizarMathJax(resultadoBox);
   }, 1300);
+
+  function renderizarMathJax(contenedor, intentos = 0) {
+  if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+    window.MathJax.typesetClear([contenedor]);
+    window.MathJax.typesetPromise([contenedor]).catch((err) => {
+      console.error('Error en MathJax:', err);
+    });
+  } else if (intentos < 20) {
+    // Reintenta cada 100 ms hasta 2 segundos si aún está cargando el script
+    setTimeout(() => renderizarMathJax(contenedor, intentos + 1), 100);
+  }
+}
+
 });

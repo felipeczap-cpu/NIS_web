@@ -48,13 +48,25 @@ btnCalcularDist.addEventListener('click', () => {
         ? `La fuente (o el oyente) se <strong>acercó</strong> ${Math.abs(variacion).toFixed(2)} m respecto a la posición inicial.`
         : `No hubo desplazamiento (la distancia se mantuvo igual).`;
 
-    explicacionDiv.innerHTML = `
+      explicacionDiv.innerHTML = `
       <p><strong>Fórmula despejada:</strong> $d_2 = d_1 \\cdot 10^{(\\beta_1 - \\beta_2)/20}$</p>
-      <p>• <strong>Diferencia de nivel ($\beta_1 - \beta_2$):</strong> ${beta1} dB - ${beta2} dB = ${diferenciaNis.toFixed(2)} dB</p>
-      <p>• <strong>Cálculo de $d_2$:</strong> $${d1}\\text{ m} \\cdot 10^{${diferenciaNis.toFixed(2)}/20} = \\mathbf{${d2.toFixed(2)}\\text{ m}}$</p>
-      <p>• <strong>Variación ($\Delta d = d_2 - d_1$):</strong> $${d2.toFixed(2)}\\text{ m} - ${d1}\\text{ m} = \\mathbf{${signo}${variacion.toFixed(2)}\\text{ m}}$</p>
+      <p>• <strong>Diferencia de nivel ($\\beta_1 - \\beta_2$):</strong> ${beta1} dB - ${beta2} dB = ${diferenciaNis.toFixed(2)} dB</p>
+      <p>• <strong>Cálculo de $d_2$:</strong> $${d1}\\text{ m} \\cdot 10^{${diferenciaNis.toFixed(2)}/20} = \\mathbf{${d2.toFixed(2)}\\text{ m}}$$</p>
+      <p>• <strong>Variación ($\\Delta d = d_2 - d_1$):</strong> $${d2.toFixed(2)}\\text{ m} - ${d1}\\text{ m} = \\mathbf{${signo}${variacion.toFixed(2)}\\text{ m}}$$</p>
       <p>${movimientoTexto}</p>
     `;
     resultadoBox.classList.remove('hidden');
+    renderizarMathJax(resultadoBox);
   }, 1300);
+  function renderizarMathJax(contenedor, intentos = 0) {
+  if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+    window.MathJax.typesetClear([contenedor]);
+    window.MathJax.typesetPromise([contenedor]).catch((err) => {
+      console.error('Error en MathJax:', err);
+    });
+  } else if (intentos < 20) {
+    // Reintenta cada 100 ms hasta 2 segundos si aún está cargando el script
+    setTimeout(() => renderizarMathJax(contenedor, intentos + 1), 100);
+  }
+}
 });
